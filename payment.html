@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MODÉRA | Checkout</title>
+
+<style>
+:root{--cream:#f7f4ef;--sand:#e8e0d4;--stone:#b8a99a;--charcoal:#2c2c2c;--ink:#1a1a1a;--accent:#8b6f5e;--white:#ffffff;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',sans-serif;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-weight:300;letter-spacing:.02em;}
+a{text-decoration:none;color:inherit;}
+img{display:block;width:100%;}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem;}
+
+/* NAV */
+.announcement{background:var(--charcoal);color:var(--sand);text-align:center;padding:.6rem 1rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;}
+nav{background:var(--cream);border-bottom:1px solid var(--sand);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
+.nav-logo{font-family:var(--serif);font-size:1.7rem;font-weight:600;letter-spacing:.12em;color:var(--ink);}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--charcoal);transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+
+/* BREADCRUMB */
+.breadcrumb{padding:1.2rem 0;border-bottom:1px solid var(--sand);background:var(--white);}
+.breadcrumb-inner{display:flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);}
+.breadcrumb-inner a{color:var(--stone);transition:color .2s;}
+.breadcrumb-inner a:hover{color:var(--accent);}
+.breadcrumb-inner span{color:var(--accent);}
+.sep{opacity:.4;}
+
+/* CHECKOUT LAYOUT */
+.checkout-page{padding:3rem 0 5rem;}
+.checkout-grid{display:grid;grid-template-columns:1fr 420px;gap:3rem;align-items:start;}
+
+/* FORM SIDE */
+.checkout-form-section{background:var(--white);padding:2.5rem;}
+.section-label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.4rem;display:flex;align-items:center;gap:.8rem;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--sand);}
+.section-title{font-family:var(--serif);font-size:1.5rem;font-weight:300;color:var(--ink);margin-bottom:2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{margin-bottom:1.2rem;}
+.form-group label{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);margin-bottom:.45rem;}
+.form-group input, .form-group select{width:100%;padding:.75rem 1rem;border:1px solid var(--sand);background:var(--cream);font-family:var(--sans);font-size:.85rem;color:var(--ink);outline:none;transition:border-color .2s;}
+.form-group input:focus, .form-group select:focus{border-color:var(--accent);}
+.form-group input::placeholder{color:var(--stone);}
+
+/* PAYMENT OPTIONS */
+.payment-options{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.5rem;}
+.pay-option{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--sand);cursor:pointer;transition:border-color .2s,background .2s;}
+.pay-option:hover{border-color:var(--stone);}
+.pay-option.selected{border-color:var(--accent);background:rgba(139,111,94,.05);}
+.pay-option input[type="radio"]{accent-color:var(--accent);width:16px;height:16px;}
+.pay-label{font-size:.82rem;letter-spacing:.04em;color:var(--charcoal);}
+.pay-desc{font-size:.72rem;color:var(--stone);margin-top:.1rem;}
+.pay-icon{font-size:1.4rem;margin-left:auto;}
+
+/* PLACE ORDER BTN */
+.btn-place{background:var(--charcoal);color:var(--white);border:none;width:100%;padding:1rem 2rem;font-family:var(--sans);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .15s;margin-top:1.5rem;}
+.btn-place:hover{background:var(--accent);transform:translateY(-1px);}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.7rem;color:var(--stone);letter-spacing:.08em;margin-top:1rem;text-transform:uppercase;}
+
+/* ORDER SUMMARY */
+.order-summary{background:var(--white);padding:2rem;position:sticky;top:100px;}
+.summary-title{font-family:var(--serif);font-size:1.3rem;font-weight:300;color:var(--ink);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--sand);}
+.order-items{margin-bottom:1.5rem;}
+.order-item{display:flex;gap:1rem;align-items:flex-start;padding:.8rem 0;border-bottom:1px solid var(--sand);}
+.order-item:last-child{border-bottom:none;}
+.item-img{width:0px;height:0px;object-fit:cover;background:var(--sand);flex-shrink:0;}
+.item-img img{width:100%;height:100%;object-fit:cover;}
+.item-details{flex:1;}
+.item-name{font-family:var(--serif);font-size:.95rem;color:var(--ink);margin-bottom:.2rem;}
+.item-meta{font-size:.7rem;color:var(--stone);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.3rem;}
+.item-qty{font-size:.75rem;color:var(--stone);}
+.item-price{font-size:.85rem;color:var(--accent);font-weight:400;white-space:nowrap;}
+.summary-line{display:flex;justify-content:space-between;font-size:.82rem;color:#888;padding:.5rem 0;}
+.summary-line.total{color:var(--ink);font-size:.95rem;padding-top:1rem;border-top:1px solid var(--sand);margin-top:.5rem;}
+.summary-line.total span:last-child{font-family:var(--serif);font-size:1.15rem;color:var(--accent);}
+.promo-row{display:flex;gap:.5rem;margin:.8rem 0 1.2rem;}
+.promo-row input{flex:1;padding:.65rem .9rem;border:1px solid var(--sand);background:var(--cream);font-family:var(--sans);font-size:.78rem;color:var(--ink);outline:none;}
+.promo-row input:focus{border-color:var(--accent);}
+.promo-row button{padding:.65rem 1.1rem;background:var(--charcoal);color:var(--white);border:none;font-family:var(--sans);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.promo-row button:hover{background:var(--accent);}
+
+/* SUCCESS OVERLAY */
+.success-overlay{display:none;position:fixed;inset:0;background:rgba(26,26,26,.85);z-index:999;align-items:center;justify-content:center;}
+.success-overlay.show{display:flex;}
+.success-box{background:var(--white);padding:3.5rem;text-align:center;max-width:420px;width:90%;}
+.success-icon{font-size:2.8rem;margin-bottom:1rem;}
+.success-heading{font-family:var(--serif);font-size:1.8rem;font-weight:300;color:var(--ink);margin-bottom:.6rem;}
+.success-sub{font-size:.85rem;color:#888;line-height:1.7;margin-bottom:1.8rem;}
+.success-order{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.8rem;}
+.btn-continue{background:var(--charcoal);color:var(--white);border:none;padding:.85rem 2.2rem;font-family:var(--sans);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.btn-continue:hover{background:var(--accent);}
+
+/* TOAST */
+#toast{position:fixed;bottom:2rem;right:2rem;background:var(--charcoal);color:var(--white);padding:.9rem 1.6rem;font-size:.82rem;letter-spacing:.06em;border-left:3px solid var(--accent);z-index:9999;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;pointer-events:none;}
+#toast.show{opacity:1;transform:translateY(0);}
+
+/* FOOTER */
+footer{background:var(--ink);color:#888;padding:3rem 0 1.5rem;}
+.footer-bottom-simple{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;padding-top:1.5rem;border-top:1px solid #333;}
+
+@media(max-width:900px){.checkout-grid{grid-template-columns:1fr;}.order-summary{position:static;}.nav-links{display:none;}}
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}.checkout-form-section{padding:1.5rem;}.order-summary{padding:1.5rem;}}
+</style>
+</head>
+<body>
+
+<div class="announcement">Free shipping on orders over ₹2,999 &nbsp;|&nbsp; Secure Checkout</div>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="updated_modera.html" class="nav-logo">MODÉRA</a>
+    <ul class="nav-links">
+      <li><a href="updated_modera.html">Home</a></li>
+      <li><a href="women.html">Women</a></li>
+      <li><a href="men.html">Men</a></li>
+      <li><a href="accessories.html">Accessories</a></li>
+      <li><a href="footwear.html">Footwear</a></li>
+      <li><a href="sale.html">Sale</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="container breadcrumb-inner">
+    <a href="updated_modera.html">Home</a>
+    <span class="sep">›</span>
+    <a href="#">Cart</a>
+    <span class="sep">›</span>
+    <span>Checkout</span>
+  </div>
+</div>
+
+<section class="checkout-page">
+  <div class="container">
+    <div class="checkout-grid">
+
+      <!-- FORM COLUMN -->
+      <div>
+        <div class="checkout-form-section">
+          <p class="section-label">Step 1</p>
+          <h2 class="section-title">Delivery Details</h2>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input 
+                type="text" 
+                id="fname" 
+                placeholder="First Name"
+              />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input 
+                type="text" 
+                id="lname" 
+                placeholder="Last Name"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              placeholder="your.email@example.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              placeholder="+91 98765 43210"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Street Address</label>
+            <input 
+              type="text" 
+              id="address" 
+              placeholder="House No. / Street / Area"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input 
+                type="text" 
+                id="city" 
+                placeholder="Mumbai"
+              />
+            </div>
+            <div class="form-group">
+              <label>State</label>
+              <select id="state">
+                <option value="">Select State</option>
+                <option>Maharashtra</option>
+                <option>Delhi</option>
+                <option>Karnataka</option>
+                <option>Tamil Nadu</option>
+                <option>Gujarat</option>
+                <option>Rajasthan</option>
+                <option>West Bengal</option>
+                <option>Uttar Pradesh</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pincode</label>
+              <input 
+                type="text" 
+                id="pincode" 
+                placeholder="400001"
+                maxlength="6"
+              />
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <input 
+                type="text" 
+                value="India" 
+                readonly 
+                style="color:var(--stone);"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-form-section" style="margin-top:1.5rem;">
+          <p class="section-label">Step 2</p>
+          <h2 class="section-title">Payment Method</h2>
+
+          <div class="payment-options" id="payment-options">
+
+            <!-- Cash on Delivery Option -->
+            <div 
+              class="pay-option selected" 
+              onclick="selectPay(this,'cod')"
+            >
+              <input 
+                type="radio" 
+                name="pay" 
+                checked
+              />
+              <div>
+                <div class="pay-label">Cash on Delivery</div>
+                <div class="pay-desc">Pay when your order arrives</div>
+              </div>
+              <span class="pay-icon">🏠</span>
+            </div>
+
+            <!-- UPI Payment Option -->
+            <div 
+              class="pay-option" 
+              onclick="selectPay(this,'upi')"
+            >
+              <input type="radio" name="pay"/>
+              <div>
+                <div class="pay-label">UPI Payment</div>
+                <div class="pay-desc">GPay, PhonePe, Paytm, BHIM</div>
+              </div>
+              <span class="pay-icon">📱</span>
+            </div>
+
+            <!-- Credit/Debit Card Option -->
+            <div 
+              class="pay-option" 
+              onclick="selectPay(this,'card')"
+            >
+              <input type="radio" name="pay"/>
+              <div>
+                <div class="pay-label">Credit / Debit Card</div>
+                <div class="pay-desc">Visa, Mastercard, RuPay</div>
+              </div>
+              <span class="pay-icon">💳</span>
+            </div>
+
+          </div>
+
+          <!-- UPI Payment Fields -->
+          <div id="upi-fields" style="display:none;">
+            <div class="form-group">
+              <label>UPI ID</label>
+              <input 
+                type="text" 
+                placeholder="yourname@upi"
+              />
+            </div>
+          </div>
+
+          <!-- Card Payment Fields -->
+          <div id="card-fields" style="display:none;">
+            <div class="form-group">
+              <label>Card Number</label>
+              <input 
+                type="text" 
+                placeholder="1234 5678 9012 3456" 
+                maxlength="19"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input 
+                  type="text" 
+                  placeholder="MM / YY" 
+                  maxlength="7"
+                />
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input 
+                  type="text" 
+                  placeholder="•••" 
+                  maxlength="3"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Name on Card</label>
+              <input 
+                type="text" 
+                placeholder="As printed on card"
+              />
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            class="btn-place" 
+            onclick="placeOrder()"
+          >
+            Place Order →
+          </button>
+
+          <!-- Security Badge -->
+          <p class="secure-note">
+            🔒 &nbsp;256-bit SSL Secured Checkout
+          </p>
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY SECTION -->
+      <div class="order-summary">
+        <h3 class="summary-title">Order Summary</h3>
+
+        <!-- 
+          Cart Items Container
+          Items are dynamically rendered from localStorage
+        -->
+        <div class="order-items" id="order-items-container">
+          <!-- Cart items will be populated here via JavaScript -->
+        </div>
+
+        <!-- 
+          Promo Code Section
+          Users can enter a promo code to apply discount
+        -->
+        <div class="promo-row">
+          <input 
+            type="text" 
+            id="promo" 
+            placeholder="Promo code"
+          />
+          <button onclick="applyPromo()">Apply</button>
+        </div>
+
+        <!-- 
+          Pricing Breakdown Section
+          Shows subtotal, shipping, tax, and final total
+        -->
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="subtotal-amount">₹0</span>
+        </div>
+
+        <div class="summary-line">
+          <span>Shipping</span>
+          <span 
+            style="color:#5a9e6a;" 
+            id="shipping-amount"
+          >
+            Free
+          </span>
+        </div>
+
+        <div class="summary-line">
+          <span>GST (18%)</span>
+          <span id="gst-amount">₹0</span>
+        </div>
+
+        <!-- Total Amount - Highlighted -->
+        <div class="summary-line total">
+          <span>Total</span>
+          <span id="total-amount">₹0</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom-simple">
+      <span>© 2025 MODÉRA. All rights reserved.</span>
+      <span>Made with care by Aditya Jaiswal a student of IIITN</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="success-overlay">
+  <div class="success-box">
+    <div class="success-icon">✓</div>
+    <h2 class="success-heading">Order Confirmed!</h2>
+    <p class="success-sub">Thank you for shopping with MODÉRA. Your order has been placed and you'll receive a confirmation shortly.</p>
+    <p class="success-order">Order #MOD-2025-8842</p>
+    <button class="btn-continue" onclick="location.href='updated_modera.html'">Continue Shopping</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+// ============================================
+// CONFIGURATION & INITIALIZATION
+// ============================================
+
+let selectedPay = 'cod';
+
+// Default product images as fallback
+const productImages = {
+  'Linen Wrap Dress': 'https://images.unsplash.com/photo-1595777712802-6f98a9bec3b4?auto=format&fit=crop&w=400&q=80',
+  'Classic White Sneakers': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80',
+  'Oversized Tee': 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80',
+  'Trousers': 'https://images.unsplash.com/photo-1542272604-787c62d465d1?auto=format&fit=crop&w=400&q=80',
+  'Blazer': 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=400&q=80',
+  'Premium Watch': 'https://images.unsplash.com/photo-1523170335684-f042070fe1c7?auto=format&fit=crop&w=400&q=80'
+};
+
+// ============================================
+// PAYMENT METHOD SELECTION
+// ============================================
+
+function selectPay(el, type) {
+  // Remove selection from all payment options
+  document.querySelectorAll('.pay-option').forEach(option => {
+    option.classList.remove('selected');
+    option.querySelector('input').checked = false;
+  });
+
+  // Select current payment option
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+  selectedPay = type;
+
+  // Show/hide payment-specific fields
+  document.getElementById('upi-fields').style.display = 
+    type === 'upi' ? 'block' : 'none';
+  document.getElementById('card-fields').style.display = 
+    type === 'card' ? 'block' : 'none';
+}
+
+// ============================================
+// ORDER CALCULATION & RENDERING
+// ============================================
+
+/**
+ * Load cart items from localStorage and render them
+ * Calculates subtotal, GST, and total amount
+ */
+function loadAndRenderCart() {
+  // Get cart from localStorage
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const container = document.getElementById('order-items-container');
+
+  // Clear existing items
+  container.innerHTML = '';
+
+  // If cart is empty, show message
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div style="padding: 2rem; text-align: center; color: #b8a99a;">
+        <p>Your cart is empty</p>
+      </div>
+    `;
+    updateOrderTotals(0);
+    return;
+  }
+
+  // Calculate subtotal while rendering items
+  let subtotal = 0;
+
+  cart.forEach((item, index) => {
+    subtotal += item.price;
+
+    // Get image URL with fallback
+    const imageUrl = item.image || productImages[item.name] || productImages['Oversized Tee'];
+
+    // Create item HTML with proper image handling
+    const itemHTML = `
+      <div class="order-item">
+        
+        <!-- Product Image -->
+        <div class="item-img">
+          <img 
+            src="${imageUrl}"
+            alt="${item.name}"
+            onerror="this.src='https://images.unsplash.com/photo-1542272604-787c62d465d1?auto=format&fit=crop&w=400&q=80'"
+            style="
+              display: block;
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              background-color: #e8e0d4;
+            "
+          />
+        </div>
+
+        <!-- Product Details -->
+        <div class="item-details">
+          <div class="item-name">${item.name}</div>
+          <div class="item-meta">
+            ${item.size ? 'Size: ' + item.size + ' &nbsp;|&nbsp; ' : ''}
+            ${item.color || 'Standard'}
+          </div>
+          <div class="item-qty">Qty: ${item.quantity || 1}</div>
+        </div>
+
+        <!-- Product Price -->
+        <div class="item-price">₹${item.price.toLocaleString('en-IN')}</div>
+
+      </div>
+    `;
+
+    container.innerHTML += itemHTML;
+  });
+
+  // Update all totals
+  updateOrderTotals(subtotal);
+}
+
+/**
+ * Calculate and update GST and total
+ */
+function updateOrderTotals(subtotal) {
+  // Calculate GST (18%)
+  const gst = Math.round(subtotal * 0.18);
+  const total = subtotal + gst;
+
+  // Update DOM elements
+  document.getElementById('subtotal-amount').textContent = 
+    '₹' + subtotal.toLocaleString('en-IN');
+  
+  document.getElementById('gst-amount').textContent = 
+    '₹' + gst.toLocaleString('en-IN');
+  
+  document.getElementById('total-amount').textContent = 
+    '₹' + total.toLocaleString('en-IN');
+}
+
+// ============================================
+// ORDER PLACEMENT
+// ============================================
+
+/**
+ * Validate form and place order
+ */
+function placeOrder() {
+  // Get form values
+  const fname = document.getElementById('fname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const pincode = document.getElementById('pincode').value.trim();
+
+  // Validation checks
+  if (!fname) {
+    toast('Please enter your name.');
+    return;
+  }
+
+  if (!email || !email.includes('@')) {
+    toast('Please enter a valid email.');
+    return;
+  }
+
+  if (!address) {
+    toast('Please enter your delivery address.');
+    return;
+  }
+
+  if (!city) {
+    toast('Please enter your city.');
+    return;
+  }
+
+  if (!pincode || pincode.length < 6) {
+    toast('Please enter a valid pincode.');
+    return;
+  }
+
+  // Show success overlay
+  document.getElementById('success-overlay').classList.add('show');
+
+  // Clear cart after successful order
+  setTimeout(() => {
+    localStorage.removeItem('cart');
+  }, 1500);
+}
+
+// ============================================
+// PROMO CODE HANDLING
+// ============================================
+
+/**
+ * Apply promo code
+ * Currently supports: MODERA10 (10% discount)
+ */
+function applyPromo() {
+  const code = document.getElementById('promo').value.trim().toUpperCase();
+
+  if (code === 'MODERA10') {
+    toast('Promo applied! 10% off your order 🎉');
+  }
+  else if (code) {
+    toast('Invalid promo code. Try MODERA10!');
+  }
+  else {
+    toast('Please enter a promo code.');
+  }
+}
+
+// ============================================
+// TOAST NOTIFICATION
+// ============================================
+
+let toastTimer;
+
+/**
+ * Show toast notification message
+ */
+function toast(message) {
+  const toastEl = document.getElementById('toast');
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+
+  // Clear previous timeout
+  clearTimeout(toastTimer);
+
+  // Auto-hide after 2.8 seconds
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove('show');
+  }, 2800);
+}
+
+// ============================================
+// PAGE INITIALIZATION
+// ============================================
+
+/**
+ * Initialize cart on page load
+ */
+document.addEventListener('DOMContentLoaded', function() {
+  loadAndRenderCart();
+});
+
+</script>
+</body>
+</html>

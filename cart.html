@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODÉRA | Cart</title>
+
+<style>
+body {font-family:'Jost',sans-serif;background:#f7f4ef;margin:0;}
+.container {max-width:800px;margin:40px auto;background:white;padding:30px;}
+h1 {font-family:'Cormorant Garamond',serif;}
+.item {display:flex;justify-content:space-between;margin:15px 0;padding-bottom:10px;border-bottom:1px solid #eee;}
+button {padding:10px;background:#2c2c2c;color:white;border:none;cursor:pointer;}
+.total {margin-top:20px;font-weight:bold;}
+.checkout {margin-top:20px;width:100%;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Your Cart</h1>
+<div id="cart-items"></div>
+<div class="total" id="total"></div>
+<button class="checkout" onclick="goToPayment()">Proceed to Payment</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function renderCart(){
+  const container = document.getElementById('cart-items');
+  container.innerHTML = '';
+  let total = 0;
+
+  cart.forEach((item, index)=>{
+    total += item.price;
+    container.innerHTML += `
+      <div class="item">
+        <span>${item.name}</span>
+        <span>₹${item.price}</span>
+        <button onclick="removeItem(${index})">Remove</button>
+      </div>
+    `;
+  });
+
+  document.getElementById('total').textContent = "Total: ₹" + total;
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  renderCart();
+}
+
+function goToPayment(){
+  window.location.href = "payment.html";
+}
+
+renderCart();
+</script>
+
+</body>
+</html>

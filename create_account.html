@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODÉRA | Create Account</title>
+
+<style>
+:root{
+  --cream:#f7f4ef; --sand:#e8e0d4; --stone:#b8a99a;
+  --charcoal:#2c2c2c; --ink:#1a1a1a; --accent:#8b6f5e; --white:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+.card{
+  width:100%;
+  max-width:420px;
+  background:var(--white);
+  padding:32px 28px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  letter-spacing:.12em;
+  text-align:center;
+  margin-bottom:18px;
+}
+h2{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  text-align:center;
+  margin-bottom:20px;
+}
+label{
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--stone);
+}
+input{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--sand);
+  margin:8px 0 16px;
+  font-family:'Jost',sans-serif;
+  outline:none;
+}
+input:focus{ border-color:var(--accent); }
+button{
+  width:100%;
+  padding:12px;
+  background:var(--charcoal);
+  color:var(--white);
+  border:none;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+button:hover{ background:var(--accent); }
+.footer{
+  text-align:center;
+  margin-top:14px;
+  font-size:12px;
+  color:#777;
+}
+a{ color:var(--accent); text-decoration:none; }
+.back{
+  display:block;
+  text-align:center;
+  margin-top:18px;
+  font-size:12px;
+}
+.error{color:red;font-size:12px;text-align:center;margin-top:5px;}
+.success{color:green;font-size:12px;text-align:center;margin-top:5px;}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="logo">MODÉRA</div>
+  <h2>Create Account</h2>
+
+  <label>Full Name</label>
+  <input type="text" id="name" placeholder="Enter your name" required>
+
+  <label>Email</label>
+  <input type="email" id="email" placeholder="Enter your email" required>
+
+  <label>Password</label>
+  <input type="password" id="password" placeholder="Create password" required>
+
+  <label>Confirm Password</label>
+  <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+
+  <button onclick="createAccount()">Sign Up</button>
+
+  <div id="msg"></div>
+
+  <div class="footer">
+    Already have an account? <a href="signin.html">Sign in</a>
+  </div>
+
+  <a class="back" href="updated_modera.html">← Back to Home</a>
+</div>
+
+<script>
+function createAccount(){
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let pass = document.getElementById("password").value;
+  let confirm = document.getElementById("confirmPassword").value;
+  let msg = document.getElementById("msg");
+
+  msg.className = "error";
+
+  if(name === ""){
+    msg.innerText = "Name is required";
+    return;
+  }
+
+  if(!email.includes("@") || !email.includes(".")){
+    msg.innerText = "Enter a valid email";
+    return;
+  }
+
+  if(pass.length < 6){
+    msg.innerText = "Password must be at least 6 characters";
+    return;
+  }
+
+  if(pass !== confirm){
+    msg.innerText = "Passwords do not match";
+    return;
+  }
+
+  msg.className = "success";
+  msg.innerText = "Account created successfully!";
+}
+</script>
+
+</body>
+</html>

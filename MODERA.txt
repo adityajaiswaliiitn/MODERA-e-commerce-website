@@ -1,0 +1,9 @@
+Follow this and create your assigned pages (Before the next Mon lab):
+ 
+Aditya - Main page and Men Category
+
+Adwait - Women, Cart and Payment Page
+
+Chirag - Sale and Footwares Page
+
+Miheer - Accessories, Sign-in and Create-Account Page

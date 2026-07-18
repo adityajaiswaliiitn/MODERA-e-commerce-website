@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODÉRA | Sign In</title>
+
+<style>
+:root{
+  --cream:#f7f4ef; --sand:#e8e0d4; --stone:#b8a99a;
+  --charcoal:#2c2c2c; --ink:#1a1a1a; --accent:#8b6f5e; --white:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;min-height:100vh;
+}
+.card{
+  width:100%;max-width:420px;background:var(--white);padding:32px 28px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;font-size:28px;letter-spacing:.12em;
+  text-align:center;margin-bottom:18px;
+}
+h2{
+  font-family:'Cormorant Garamond',serif;font-weight:400;text-align:center;
+  margin-bottom:20px;
+}
+label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)}
+input{
+  width:100%;padding:12px;border:1px solid var(--sand);margin:8px 0 16px;
+  font-family:'Jost',sans-serif;outline:none;
+}
+input:focus{border-color:var(--accent)}
+button{
+  width:100%;padding:12px;background:var(--charcoal);color:var(--white);
+  border:none;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+}
+button:hover{background:var(--accent)}
+.row{
+  display:flex;justify-content:space-between;align-items:center;margin:10px 0 18px;
+  font-size:12px;color:#777;
+}
+a{color:var(--accent);text-decoration:none}
+.footer{
+  text-align:center;margin-top:14px;font-size:12px;color:#777;
+}
+.back{
+  display:block;text-align:center;margin-top:18px;font-size:12px;
+}
+.error{color:red;font-size:12px;text-align:center;margin-top:5px;}
+.success{color:green;font-size:12px;text-align:center;margin-top:5px;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">MODÉRA</div>
+  <h2>Sign In</h2>
+
+  <label>Email</label>
+  <input type="email" id="email" placeholder="Enter your email" required>
+
+  <label>Password</label>
+  <input type="password" id="password" placeholder="Enter your password" required>
+
+  <div class="row">
+    <span><input type="checkbox"> Remember</span>
+    <a href="#">Forgot?</a>
+  </div>
+
+  <button onclick="login()">Login</button>
+
+  <div id="msg"></div>
+
+  <div class="footer">
+    New here? <a href="create_account.html">Create account</a>
+  </div>
+
+  <a class="back" href="updated_modera.html">← Back to Home</a>
+</div>
+
+<script>
+function login(){
+  let email = document.getElementById("email").value.trim();
+  let pass = document.getElementById("password").value;
+  let msg = document.getElementById("msg");
+
+  msg.className = "error";
+
+  if(!email.includes("@") || !email.includes(".")){
+    msg.innerText = "Enter valid email";
+    return;
+  }
+
+  if(pass.length < 6){
+    msg.innerText = "Invalid password";
+    return;
+  }
+
+  msg.className = "success";
+  msg.innerText = "Login successful!";
+}
+</script>
+
+</body>
+</html>

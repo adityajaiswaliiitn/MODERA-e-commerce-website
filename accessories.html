@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MODÉRA | Accessories</title>
+
+<style>
+:root{--cream:#f7f4ef;--sand:#e8e0d4;--stone:#b8a99a;--charcoal:#2c2c2c;--ink:#1a1a1a;--accent:#8b6f5e;--white:#ffffff;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',sans-serif;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-weight:300;letter-spacing:.02em;}
+a{text-decoration:none;color:inherit;}
+img{display:block;width:100%;}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem;}
+.announcement{background:var(--charcoal);color:var(--sand);text-align:center;padding:.6rem 1rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;}
+nav{background:var(--cream);border-bottom:1px solid var(--sand);position:sticky;top:0;z-index:100;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
+.nav-logo{font-family:var(--serif);font-size:1.7rem;font-weight:600;letter-spacing:.12em;color:var(--ink);}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--charcoal);transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.nav-actions{display:flex;align-items:center;gap:1.4rem;}
+.nav-actions button{background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--charcoal);transition:color .2s;}
+.nav-actions button:hover{color:var(--accent);}
+.cart-count{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--white);border-radius:50%;width:18px;height:18px;font-size:.65rem;font-weight:500;margin-left:.2rem;vertical-align:middle;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--charcoal);}
+.mobile-menu{display:none;flex-direction:column;background:var(--cream);border-top:1px solid var(--sand);padding:1.5rem 2rem;gap:1rem;}
+.mobile-menu a{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--charcoal);}
+.mobile-menu.open{display:flex;}
+.page-hero{position:relative;height:420px;overflow:hidden;}
+.page-hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,26,26,.55) 0%,rgba(26,26,26,.1) 60%);}
+.page-hero-text{position:absolute;top:50%;left:5rem;transform:translateY(-50%);color:var(--white);}
+.page-hero-eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sand);margin-bottom:1rem;}
+.page-hero-heading{font-family:var(--serif);font-size:clamp(2.4rem,4vw,3.8rem);font-weight:300;line-height:1.15;margin-bottom:1rem;}
+.page-hero-heading em{font-style:italic;color:var(--stone);}
+.page-hero-sub{font-size:.88rem;letter-spacing:.05em;color:rgba(255,255,255,.75);max-width:340px;}
+.filter-bar{background:var(--white);border-bottom:1px solid var(--sand);padding:1rem 0;}
+.filter-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.filter-tabs{display:flex;gap:0;list-style:none;}
+.filter-tabs li a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1.2rem;color:var(--stone);border-bottom:2px solid transparent;transition:color .2s,border-color .2s;display:block;}
+.filter-tabs li a:hover,.filter-tabs li a.active{color:var(--accent);border-color:var(--accent);}
+.filter-right{display:flex;align-items:center;gap:1.2rem;}
+.filter-right select{border:1px solid var(--sand);background:transparent;padding:.4rem .8rem;font-family:var(--sans);font-size:.75rem;color:var(--charcoal);cursor:pointer;outline:none;}
+.result-count{font-size:.75rem;color:var(--stone);letter-spacing:.05em;}
+.collection-section{padding:4rem 0 6rem;}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+.product-card{cursor:pointer;}
+.product-img{aspect-ratio:1/1;background:var(--sand);overflow:hidden;position:relative;margin-bottom:1rem;}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.product-card:hover .product-img img{transform:scale(1.05);}
+.product-tag{position:absolute;top:1rem;left:1rem;background:var(--accent);color:var(--white);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .6rem;}
+.product-tag.sale-tag{background:var(--charcoal);}
+.product-wishlist{position:absolute;top:1rem;right:1rem;background:var(--white);border:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.85rem;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:transform .2s;}
+.product-wishlist:hover{transform:scale(1.15);color:#c0392b;}
+.product-name{font-family:var(--serif);font-size:1.05rem;font-weight:400;color:var(--ink);margin-bottom:.3rem;}
+.product-price{font-size:.82rem;color:var(--accent);letter-spacing:.05em;}
+.product-price .original{text-decoration:line-through;color:var(--stone);margin-left:.5rem;}
+.product-cta{margin-top:.6rem;}
+.btn-add{background:var(--charcoal);color:var(--white);border:none;padding:.55rem 1.2rem;font-family:var(--sans);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .15s;width:100%;}
+.btn-add:hover{background:var(--accent);transform:translateY(-1px);}
+footer{background:var(--ink);color:#888;padding:4rem 0 2rem;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid #333;}
+.footer-brand .logo{font-family:var(--serif);font-size:1.5rem;color:var(--cream);letter-spacing:.12em;margin-bottom:1rem;display:block;}
+.footer-brand p{font-size:.82rem;line-height:1.8;max-width:240px;}
+.footer-social{display:flex;gap:.8rem;margin-top:1.4rem;}
+.social-link{width:34px;height:34px;border:1px solid #333;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#888;transition:border-color .2s,color .2s;}
+.social-link:hover{border-color:var(--accent);color:var(--accent);}
+.footer-col h4{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin-bottom:1.2rem;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:.6rem;}
+.footer-col ul a{font-size:.82rem;transition:color .2s;}
+.footer-col ul a:hover{color:var(--cream);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;font-size:.75rem;}
+#toast{position:fixed;bottom:2rem;right:2rem;background:var(--charcoal);color:var(--white);padding:.9rem 1.6rem;font-size:.82rem;letter-spacing:.06em;border-left:3px solid var(--accent);z-index:999;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;pointer-events:none;}
+#toast.show{opacity:1;transform:translateY(0);}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){.products-grid{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}.page-hero-text{left:2rem;}}
+@media(max-width:600px){.nav-links{display:none;}.hamburger{display:flex;}.products-grid{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr;}.footer-bottom{flex-direction:column;gap:.5rem;}.page-hero{height:300px;}}
+</style>
+</head>
+<body>
+
+<div class="announcement">Free shipping on orders over ₹2,999 &nbsp;|&nbsp; New Spring Collection Now Live</div>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="updated_modera.html" class="nav-logo">MODÉRA</a>
+    <ul class="nav-links">
+      <li><a href="updated_modera.html">Home</a></li>
+      <li><a href="women.html">Women</a></li>
+      <li><a href="men.html">Men</a></li>
+      <li><a href="accessories.html" class="active">Accessories</a></li>
+      <li><a href="footwear.html">Footwear</a></li>
+      <li><a href="sale.html">Sale</a></li>
+      <li><a href="signin.html">Sign In</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button title="Search"><img src="https://www.freeiconspng.com/uploads/search-icon-png-8.png" height="40"></button>
+      <button title="Wishlist">❤</button>
+      <button title="Cart"><img src="https://pluspng.com/img-png/black-shopping-bags-png-bag-shop-shopper-shopping-icon-bag-the-black-bag-720.png" height="25"><span class="cart-count" id="cart-count">0</span></button>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="updated_modera.html">Home</a>
+    <a href="women.html">Women</a>
+    <a href="men.html">Men</a>
+    <a href="accessories.html">Accessories</a>
+    <a href="footwear.html">Footwear</a>
+    <a href="sale.html">Sale</a>
+    <a href="signin.html">Sign In</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1400&q=80" alt="Accessories"/>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-text">
+    <p class="page-hero-eyebrow">Curated Picks</p>
+    <h1 class="page-hero-heading">Accessories &<br><em>Essentials</em></h1>
+    <p class="page-hero-sub">The finishing touches that define your look.</p>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="container filter-inner">
+    <ul class="filter-tabs">
+      <li><a href="#" class="active">All</a></li>
+      <li><a href="#">Bags</a></li>
+      <li><a href="#">Jewellery</a></li>
+      <li><a href="#">Scarves</a></li>
+      <li><a href="#">Watches</a></li>
+      <li><a href="#">Sunglasses</a></li>
+    </ul>
+    <div class="filter-right">
+      <span class="result-count">68 items</span>
+      <select><option>Sort: Featured</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Newest First</option></select>
+    </div>
+  </div>
+</div>
+
+<section class="collection-section">
+  <div class="container">
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="updated_modera.html" class="logo">MODÉRA</a>
+        <p>Effortless style, thoughtfully made. Designed for real life, inspired by quiet moments.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link">IG</a>
+          <a href="#" class="social-link">PT</a>
+          <a href="#" class="social-link">FB</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Shop</h4><ul>
+        <li><a href="updated_modera.html">Home</a></li>
+        <li><a href="women.html">Women</a></li>
+        <li><a href="men.html">Men</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="footwear.html">Footwear</a></li>
+        <li><a href="sale.html">Sale</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Help</h4><ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 MODÉRA. All rights reserved.</span>
+      <span>Made with care by Aditya Jaiswal a student of IIITN</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const products = [
+  { name:"Structured Leather Tote", price:"₹5,499", original:null,    tag:"New",  img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80" },
+  { name:"Silk Printed Scarf",      price:"₹1,999", original:null,    tag:null,   img:"https://images.unsplash.com/photo-1601924638867-3a6de6b7a500?auto=format&fit=crop&w=600&q=80" },
+  { name:"Minimalist Watch",        price:"₹8,999", original:null,    tag:"New",  img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" },
+  { name:"Gold Hoop Earrings",      price:"₹1,299", original:"₹1,799",tag:"Sale", img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" },
+  { name:"Canvas Weekend Tote",     price:"₹2,799", original:null,    tag:null,   img:"https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=600&q=80" },
+  { name:"Tortoise Sunglasses",     price:"₹2,299", original:null,    tag:null,   img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80" },
+  { name:"Beaded Bracelet Set",     price:"₹899",   original:"₹1,199",tag:"Sale", img:"https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=600&q=80" },
+  { name:"Leather Card Holder",     price:"₹1,499", original:null,    tag:null,   img:"https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80" },
+];
+
+const grid = document.getElementById('products-grid');
+products.forEach((p,i) => {
+  const tagClass = p.tag === 'Sale' ? 'product-tag sale-tag' : 'product-tag';
+  grid.innerHTML += `
+  <div class="product-card fade-up" style="transition-delay:${i*0.07}s">
+    <div class="product-img">
+      <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      ${p.tag ? `<div class="${tagClass}">${p.tag}</div>` : ''}
+      <button class="product-wishlist" onclick="event.stopPropagation();wishlist('${p.name}',this)">♡</button>
+    </div>
+    <div class="product-info">
+      <div class="product-name">${p.name}</div>
+      <div class="product-price">${p.price} ${p.original?`<span class="original">${p.original}</span>`:''}</div>
+      <div class="product-cta"><button class="btn-add">Add to Cart</button></div>
+    </div>
+  </div>`;
+});
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+document.getElementById('cart-count').textContent = cart.length;
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const name = card.querySelector('.product-name').textContent;
+        const priceText = card.querySelector('.product-price').textContent;
+        const price = parseInt(priceText.replace(/[^0-9]\b/g,''));
+
+        cart.push({name, price});
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        document.getElementById('cart-count').textContent = cart.length;
+        toast(`"${name}" added to cart!`);
+      });
+    });
+document.getElementById('cart-count').addEventListener('click', ()=>{
+      window.location.href = 'cart.html';
+    });
+function wishlist(name,btn){btn.textContent='♥';btn.style.color='#c0392b';toast(`"${name}" saved to wishlist!`);}
+let toastTimer;
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobile-menu').classList.toggle('open'));
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
